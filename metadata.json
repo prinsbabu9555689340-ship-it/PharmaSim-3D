@@ -1,0 +1,6 @@
+{
+  "name": "PharmaSim 3D",
+  "description": "Virtual Pharmacy Lab & Tablet Formulation Simulator for D.Pharma and B.Pharma students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

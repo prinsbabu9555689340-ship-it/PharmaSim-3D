@@ -1,0 +1,797 @@
+[
+  {
+    "id": "paracetamol",
+    "brandExample": "Dolo 650 / Crocin",
+    "saltName": "Paracetamol (Acetaminophen)",
+    "category": "Analgesic & Antipyretic",
+    "availableStrengths": [325, 500, 650],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "PVP K-30 (Povidone)",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0E7490",
+        "description": "Holds drug crystals together during wet granulation to ensure tablet hardness."
+      },
+      {
+        "role": "Diluent",
+        "name": "Maize Starch",
+        "standardPercent": 10.0,
+        "minPercent": 5.0,
+        "maxPercent": 25.0,
+        "colorHex": "#D97706",
+        "description": "Adds bulk and improves compressibility for high-dose Paracetamol granules."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Sodium Starch Glycolate (SSG)",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 8.0,
+        "colorHex": "#0D9488",
+        "description": "Rapidly swells on contact with gastric fluid to break the tablet apart."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Prevents granules from sticking to steel punches and dies during compression."
+      }
+    ],
+    "minEffectiveDoseMg": 300,
+    "maxSafeSingleDoseMg": 1000,
+    "toxicLimitMg": 4000,
+    "disintegrationTargetMin": 12.0,
+    "hardnessTargetKgCm2": 5.8,
+    "therapeuticUses": "Relief of mild-to-moderate pain (headache, toothache, myalgia) and reduction of fever.",
+    "precautions": "Avoid exceeding 4g/day in adults due to severe hepatotoxicity (liver necrosis risk). Use with caution in chronic liver disease or alcohol use."
+  },
+  {
+    "id": "ibuprofen",
+    "brandExample": "Brufen 400 / Combiflam",
+    "saltName": "Ibuprofen",
+    "category": "NSAID (Anti-inflammatory)",
+    "availableStrengths": [200, 400, 600],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "Hydroxypropyl Methylcellulose (HPMC)",
+        "standardPercent": 4.5,
+        "minPercent": 2.5,
+        "maxPercent": 7.0,
+        "colorHex": "#0E7490",
+        "description": "Improves cohesion of hydrophobic Ibuprofen particles."
+      },
+      {
+        "role": "Diluent",
+        "name": "Microcrystalline Cellulose (MCC PH-102)",
+        "standardPercent": 18.0,
+        "minPercent": 10.0,
+        "maxPercent": 30.0,
+        "colorHex": "#D97706",
+        "description": "Enhances flowability and plastic deformation under punch pressure."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Croscarmellose Sodium",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Super-disintegrant that accelerates dissolution of poorly soluble NSAIDs."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Reduces ejection force from the tablet die wall."
+      }
+    ],
+    "minEffectiveDoseMg": 200,
+    "maxSafeSingleDoseMg": 800,
+    "toxicLimitMg": 2400,
+    "disintegrationTargetMin": 14.0,
+    "hardnessTargetKgCm2": 6.2,
+    "therapeuticUses": "Management of inflammatory pain, dysmenorrhea, arthritis, musculoskeletal sprains, and fever.",
+    "precautions": "Take after food to prevent gastric irritation. Overdose risks peptic ulceration, GI bleeding, and acute kidney injury."
+  },
+  {
+    "id": "cetirizine",
+    "brandExample": "Cetzine / Okacet",
+    "saltName": "Cetirizine Hydrochloride",
+    "category": "Antihistamine (2nd Gen)",
+    "availableStrengths": [5, 10],
+    "manufacturingMethod": "Direct Compression",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "PVP K-30",
+        "standardPercent": 3.0,
+        "minPercent": 1.5,
+        "maxPercent": 5.0,
+        "colorHex": "#0E7490",
+        "description": "Provides dry-binding strength for low-dose direct compression."
+      },
+      {
+        "role": "Diluent",
+        "name": "Lactose Monohydrate (Spray-Dried)",
+        "standardPercent": 90.0,
+        "minPercent": 65.0,
+        "maxPercent": 93.0,
+        "colorHex": "#D97706",
+        "description": "Essential carrier to bulk the 5–10 mg potent API into a swallowable tablet."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Crospovidone",
+        "standardPercent": 3.5,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Wicks moisture quickly for prompt allergy symptom onset."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Ensures clean ejection and glossy tablet faces."
+      }
+    ],
+    "minEffectiveDoseMg": 5,
+    "maxSafeSingleDoseMg": 10,
+    "toxicLimitMg": 50,
+    "disintegrationTargetMin": 8.0,
+    "hardnessTargetKgCm2": 4.8,
+    "therapeuticUses": "Allergic rhinitis, seasonal hay fever, urticaria (hives), and itchy watery eyes.",
+    "precautions": "May cause mild drowsiness in sensitive individuals. Reduce dose in renal impairment. High overdose causes marked sedation and tachycardia."
+  },
+  {
+    "id": "aspirin",
+    "brandExample": "Ecosprin / Disprin",
+    "saltName": "Aspirin (Acetylsalicylic Acid)",
+    "category": "NSAID / Antiplatelet",
+    "availableStrengths": [75, 150, 325],
+    "manufacturingMethod": "Dry Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "Microcrystalline Cellulose (Dry Binder)",
+        "standardPercent": 8.0,
+        "minPercent": 5.0,
+        "maxPercent": 12.0,
+        "colorHex": "#0E7490",
+        "description": "Enables moisture-free slugging because Aspirin hydrolyzes in water."
+      },
+      {
+        "role": "Diluent",
+        "name": "Dried Maize Starch",
+        "standardPercent": 14.0,
+        "minPercent": 8.0,
+        "maxPercent": 25.0,
+        "colorHex": "#D97706",
+        "description": "Moisture-scavenging filler keeping Aspirin chemically stable."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Croscarmellose Sodium",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Promotes rapid breakup without requiring aqueous granulation."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Stearic Acid",
+        "standardPercent": 1.2,
+        "minPercent": 0.5,
+        "maxPercent": 2.5,
+        "colorHex": "#475569",
+        "description": "Non-alkaline lubricant chosen to avoid alkaline degradation of Aspirin."
+      }
+    ],
+    "minEffectiveDoseMg": 75,
+    "maxSafeSingleDoseMg": 650,
+    "toxicLimitMg": 4000,
+    "disintegrationTargetMin": 10.0,
+    "hardnessTargetKgCm2": 5.5,
+    "therapeuticUses": "Low-dose cardioprotective antiplatelet therapy (75–150 mg) and analgesic/antipyretic relief (325 mg).",
+    "precautions": "Avoid in children with viral illness (Reye's syndrome risk). Overdose causes salicylate toxicity (tinnitus, metabolic acidosis, GI hemorrhage)."
+  },
+  {
+    "id": "metformin",
+    "brandExample": "Glycomet 500 / Glucophage",
+    "saltName": "Metformin Hydrochloride",
+    "category": "Antidiabetic (Biguanide)",
+    "availableStrengths": [500, 850, 1000],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "PVP K-90",
+        "standardPercent": 5.0,
+        "minPercent": 3.0,
+        "maxPercent": 7.5,
+        "colorHex": "#0E7490",
+        "description": "High-viscosity binder needed for poorly compressible Metformin crystals."
+      },
+      {
+        "role": "Diluent",
+        "name": "MCC PH-101",
+        "standardPercent": 8.0,
+        "minPercent": 4.0,
+        "maxPercent": 15.0,
+        "colorHex": "#D97706",
+        "description": "Minimizes overall tablet size while preserving mechanical strength."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Sodium Starch Glycolate",
+        "standardPercent": 3.5,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Ensures complete release inside the upper GI tract."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Maintains smooth high-speed rotary compression for heavy tablets."
+      }
+    ],
+    "minEffectiveDoseMg": 500,
+    "maxSafeSingleDoseMg": 1000,
+    "toxicLimitMg": 2550,
+    "disintegrationTargetMin": 15.0,
+    "hardnessTargetKgCm2": 8.0,
+    "therapeuticUses": "First-line oral therapy for Type 2 Diabetes Mellitus to reduce hepatic glucose output and improve insulin sensitivity.",
+    "precautions": "Monitor renal function (eGFR). Overdose or use in severe renal failure can trigger life-threatening lactic acidosis."
+  },
+  {
+    "id": "azithromycin",
+    "brandExample": "Azee 500 / Azithral",
+    "saltName": "Azithromycin Dihydrate",
+    "category": "Antibiotic (Macrolide)",
+    "availableStrengths": [250, 500],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "Pregelatinized Starch",
+        "standardPercent": 5.0,
+        "minPercent": 3.0,
+        "maxPercent": 8.0,
+        "colorHex": "#0E7490",
+        "description": "Forms dense, uniform granules for bitter macrolide powders."
+      },
+      {
+        "role": "Diluent",
+        "name": "Dibasic Calcium Phosphate",
+        "standardPercent": 16.0,
+        "minPercent": 10.0,
+        "maxPercent": 25.0,
+        "colorHex": "#D97706",
+        "description": "Provides excellent flow and chemical compatibility for film coating."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Croscarmellose Sodium",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Counteracts the density of calcium phosphate for timely breakup."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.2,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Prevents capping and picking on curved oblong punches."
+      }
+    ],
+    "minEffectiveDoseMg": 250,
+    "maxSafeSingleDoseMg": 500,
+    "toxicLimitMg": 2000,
+    "disintegrationTargetMin": 14.0,
+    "hardnessTargetKgCm2": 7.0,
+    "therapeuticUses": "Respiratory tract infections, community-acquired pneumonia, sinusitis, and bacterial skin infections.",
+    "precautions": "Prescription antibiotic only — complete full course to prevent resistance. Caution in QT prolongation; overdose causes severe nausea, vomiting, and arrhythmia."
+  },
+  {
+    "id": "amoxicillin",
+    "brandExample": "Mox 500 / Novamox",
+    "saltName": "Amoxicillin Trihydrate",
+    "category": "Antibiotic (Beta-Lactam)",
+    "availableStrengths": [250, 500],
+    "manufacturingMethod": "Dry Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "MCC PH-102",
+        "standardPercent": 10.0,
+        "minPercent": 6.0,
+        "maxPercent": 16.0,
+        "colorHex": "#0E7490",
+        "description": "Dry roller-compaction binder protecting moisture-sensitive beta-lactam ring."
+      },
+      {
+        "role": "Diluent",
+        "name": "Mannitol (Granular)",
+        "standardPercent": 12.0,
+        "minPercent": 6.0,
+        "maxPercent": 22.0,
+        "colorHex": "#D97706",
+        "description": "Non-hygroscopic filler suitable for dispersible or film-coated tablets."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Crospovidone",
+        "standardPercent": 4.5,
+        "minPercent": 2.5,
+        "maxPercent": 7.0,
+        "colorHex": "#0D9488",
+        "description": "Ensures rapid dispersion for optimal oral absorption."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Ensures smooth compression and prevents punch filming."
+      }
+    ],
+    "minEffectiveDoseMg": 250,
+    "maxSafeSingleDoseMg": 875,
+    "toxicLimitMg": 3000,
+    "disintegrationTargetMin": 11.0,
+    "hardnessTargetKgCm2": 6.5,
+    "therapeuticUses": "Bacterial otitis media, pharyngitis, dental abscesses, urinary tract, and lower respiratory infections.",
+    "precautions": "Contraindicated in penicillin allergy (anaphylaxis risk). Excessive doses may cause crystalluria or GI flora disruption."
+  },
+  {
+    "id": "pantoprazole",
+    "brandExample": "Pan 40 / Pantocid",
+    "saltName": "Pantoprazole Sodium",
+    "category": "Proton Pump Inhibitor (PPI)",
+    "availableStrengths": [20, 40],
+    "manufacturingMethod": "Direct Compression",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "Mannitol / HPMC Blend",
+        "standardPercent": 6.0,
+        "minPercent": 3.0,
+        "maxPercent": 10.0,
+        "colorHex": "#0E7490",
+        "description": "Provides smooth core ready for acid-resistant enteric coating."
+      },
+      {
+        "role": "Diluent",
+        "name": "Mannitol & Sodium Carbonate",
+        "standardPercent": 82.0,
+        "minPercent": 60.0,
+        "maxPercent": 90.0,
+        "colorHex": "#D97706",
+        "description": "Alkaline microenvironment stabilizer protecting acid-labile PPI drug."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Crospovidone",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.5,
+        "colorHex": "#0D9488",
+        "description": "Releases API promptly once the enteric coat dissolves in the duodenum."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Calcium Stearate",
+        "standardPercent": 1.5,
+        "minPercent": 0.5,
+        "maxPercent": 2.5,
+        "colorHex": "#475569",
+        "description": "Maintains clean smooth edges for uninterrupted enteric coating."
+      }
+    ],
+    "minEffectiveDoseMg": 20,
+    "maxSafeSingleDoseMg": 80,
+    "toxicLimitMg": 240,
+    "disintegrationTargetMin": 12.0,
+    "hardnessTargetKgCm2": 5.6,
+    "therapeuticUses": "GERD, erosive esophagitis, peptic ulcer healing, and NSAID-induced gastroprotection.",
+    "precautions": "Swallow whole — do not crush or chew enteric-coated tablets. Long-term high doses may lower magnesium and vitamin B12 levels."
+  },
+  {
+    "id": "diclofenac",
+    "brandExample": "Voveran 50 / Dynapar",
+    "saltName": "Diclofenac Sodium",
+    "category": "NSAID (Analgesic)",
+    "availableStrengths": [50, 75, 100],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "PVP K-30",
+        "standardPercent": 4.5,
+        "minPercent": 2.5,
+        "maxPercent": 6.5,
+        "colorHex": "#0E7490",
+        "description": "Binds dense Diclofenac particles into uniform spherical granules."
+      },
+      {
+        "role": "Diluent",
+        "name": "Lactose Monohydrate",
+        "standardPercent": 58.0,
+        "minPercent": 40.0,
+        "maxPercent": 72.0,
+        "colorHex": "#D97706",
+        "description": "Brings 50–100 mg API to a practical core weight for uniform dosing."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Sodium Starch Glycolate",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.5,
+        "colorHex": "#0D9488",
+        "description": "Ensures reproducible drug release profile across batches."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Prevents die-wall friction and tablet chipping."
+      }
+    ],
+    "minEffectiveDoseMg": 25,
+    "maxSafeSingleDoseMg": 75,
+    "toxicLimitMg": 200,
+    "disintegrationTargetMin": 13.0,
+    "hardnessTargetKgCm2": 6.0,
+    "therapeuticUses": "Osteoarthritis, rheumatoid arthritis, acute back pain, post-operative inflammation, and renal colic.",
+    "precautions": "High cardiovascular, renal, and gastric bleeding risk at elevated doses. Never exceed 150 mg/day in standard therapy without supervision."
+  },
+  {
+    "id": "loratadine",
+    "brandExample": "Lorfast 10 / Claritin",
+    "saltName": "Loratadine",
+    "category": "Antihistamine (Non-Sedating)",
+    "availableStrengths": [10],
+    "manufacturingMethod": "Direct Compression",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "Corn Starch (Dry Binder)",
+        "standardPercent": 6.0,
+        "minPercent": 3.0,
+        "maxPercent": 10.0,
+        "colorHex": "#0E7490",
+        "description": "Delivers clean direct compaction with minimal moisture exposure."
+      },
+      {
+        "role": "Diluent",
+        "name": "Lactose Anhydrous",
+        "standardPercent": 86.0,
+        "minPercent": 65.0,
+        "maxPercent": 90.0,
+        "colorHex": "#D97706",
+        "description": "Uniform blend matrix crucial for content uniformity of a 10 mg drug."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Croscarmellose Sodium",
+        "standardPercent": 3.0,
+        "minPercent": 1.5,
+        "maxPercent": 5.0,
+        "colorHex": "#0D9488",
+        "description": "Speeds up release for once-daily allergy relief."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Improves blend flow into rotary dies."
+      }
+    ],
+    "minEffectiveDoseMg": 10,
+    "maxSafeSingleDoseMg": 10,
+    "toxicLimitMg": 40,
+    "disintegrationTargetMin": 7.5,
+    "hardnessTargetKgCm2": 4.5,
+    "therapeuticUses": "Non-drowsy relief of seasonal allergic rhinitis, sneezing, rhinorrhea, and chronic idiopathic urticaria.",
+    "precautions": "Overdose may cause headache, somnolence, and tachycardia. Adjust dosing interval in severe hepatic impairment."
+  },
+  {
+    "id": "vitamin_c",
+    "brandExample": "Limcee 500 / Celin",
+    "saltName": "Ascorbic Acid (Vitamin C)",
+    "category": "Vitamin / Antioxidant",
+    "availableStrengths": [250, 500],
+    "manufacturingMethod": "Direct Compression",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "MCC PH-102",
+        "standardPercent": 8.0,
+        "minPercent": 4.0,
+        "maxPercent": 12.0,
+        "colorHex": "#0E7490",
+        "description": "Improves compressibility of brittle Ascorbic Acid crystals."
+      },
+      {
+        "role": "Diluent",
+        "name": "Sorbitol / Sucrose Base",
+        "standardPercent": 24.0,
+        "minPercent": 12.0,
+        "maxPercent": 40.0,
+        "colorHex": "#D97706",
+        "description": "Palatable chewable carrier masking sour acidity."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Maize Starch",
+        "standardPercent": 3.5,
+        "minPercent": 1.5,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Aids smooth breakdown and buccal dispersion."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Stearic Acid",
+        "standardPercent": 1.5,
+        "minPercent": 0.5,
+        "maxPercent": 2.5,
+        "colorHex": "#475569",
+        "description": "Prevents acidic sticking and preserves bright white-cream finish."
+      }
+    ],
+    "minEffectiveDoseMg": 100,
+    "maxSafeSingleDoseMg": 1000,
+    "toxicLimitMg": 2000,
+    "disintegrationTargetMin": 9.0,
+    "hardnessTargetKgCm2": 5.2,
+    "therapeuticUses": "Prevention of Vitamin C deficiency (scurvy), immune support, collagen synthesis, and enhanced iron absorption.",
+    "precautions": "Excessive mega-doses above 2000 mg/day may cause osmotic diarrhea, abdominal cramps, and oxalate kidney stones."
+  },
+  {
+    "id": "atorvastatin",
+    "brandExample": "Atorva 10 / Lipitor",
+    "saltName": "Atorvastatin Calcium",
+    "category": "Lipid-Lowering (Statin)",
+    "availableStrengths": [10, 20, 40],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "Hydroxypropyl Cellulose (HPC)",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0E7490",
+        "description": "Provides uniform granule cohesion for potent lipid-lowering salts."
+      },
+      {
+        "role": "Diluent",
+        "name": "Calcium Carbonate & MCC",
+        "standardPercent": 80.0,
+        "minPercent": 58.0,
+        "maxPercent": 88.0,
+        "colorHex": "#D97706",
+        "description": "Stabilizes pH and gives realistic tablet mass for 10–40 mg doses."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Croscarmellose Sodium",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Delivers rapid dissolution to ensure consistent systemic uptake."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Prevents sticking on glossy film-coated core tooling."
+      }
+    ],
+    "minEffectiveDoseMg": 10,
+    "maxSafeSingleDoseMg": 80,
+    "toxicLimitMg": 160,
+    "disintegrationTargetMin": 12.0,
+    "hardnessTargetKgCm2": 5.8,
+    "therapeuticUses": "Management of hypercholesterolemia and reduction of cardiovascular risk (stroke, myocardial infarction).",
+    "precautions": "Monitor liver enzymes (ALT/AST) and report unexplained muscle pain (rare rhabdomyolysis risk). Avoid excessive grapefruit juice."
+  },
+  {
+    "id": "amlodipine",
+    "brandExample": "Amlong 5 / Stamlo",
+    "saltName": "Amlodipine Besylate",
+    "category": "Antihypertensive (CCB)",
+    "availableStrengths": [5, 10],
+    "manufacturingMethod": "Direct Compression",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "MCC PH-102",
+        "standardPercent": 15.0,
+        "minPercent": 8.0,
+        "maxPercent": 22.0,
+        "colorHex": "#0E7490",
+        "description": "Prevents segregation of potent low-dose Amlodipine particles."
+      },
+      {
+        "role": "Diluent",
+        "name": "Dibasic Calcium Phosphate Anhydrous",
+        "standardPercent": 76.0,
+        "minPercent": 60.0,
+        "maxPercent": 85.0,
+        "colorHex": "#D97706",
+        "description": "Non-hygroscopic carrier preserving stability and content uniformity."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Sodium Starch Glycolate",
+        "standardPercent": 3.5,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Provides clean rapid disintegration for predictable blood pressure control."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Allows smooth high-speed tableting with minimal weight variation."
+      }
+    ],
+    "minEffectiveDoseMg": 2.5,
+    "maxSafeSingleDoseMg": 10,
+    "toxicLimitMg": 50,
+    "disintegrationTargetMin": 8.5,
+    "hardnessTargetKgCm2": 4.9,
+    "therapeuticUses": "Essential hypertension and chronic stable angina (calcium channel blocker).",
+    "precautions": "Severe overdose causes profound hypotension, reflex tachycardia, and cardiogenic shock. May cause mild ankle edema."
+  },
+  {
+    "id": "omeprazole",
+    "brandExample": "Omez 20 / Prilosec",
+    "saltName": "Omeprazole",
+    "category": "Proton Pump Inhibitor (PPI)",
+    "availableStrengths": [20, 40],
+    "manufacturingMethod": "Wet Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "HPMC E5",
+        "standardPercent": 5.0,
+        "minPercent": 2.5,
+        "maxPercent": 7.5,
+        "colorHex": "#0E7490",
+        "description": "Forms barrier sub-coat compatible pellets or tablet cores."
+      },
+      {
+        "role": "Diluent",
+        "name": "Mannitol & Disodium Phosphate",
+        "standardPercent": 79.0,
+        "minPercent": 60.0,
+        "maxPercent": 88.0,
+        "colorHex": "#D97706",
+        "description": "Maintains alkaline stability prior to enteric polymer coating."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Sodium Starch Glycolate",
+        "standardPercent": 4.0,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Ensures quick intestinal release after bypassing stomach acid."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Sodium Stearyl Fumarate",
+        "standardPercent": 1.2,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Hydrophilic lubricant minimizing dissolution retardation."
+      }
+    ],
+    "minEffectiveDoseMg": 10,
+    "maxSafeSingleDoseMg": 40,
+    "toxicLimitMg": 160,
+    "disintegrationTargetMin": 12.5,
+    "hardnessTargetKgCm2": 5.7,
+    "therapeuticUses": "Duodenal/gastric ulcers, acid reflux (GERD), Zollinger-Ellison syndrome, and H. pylori eradication regimens.",
+    "precautions": "Best taken 30 minutes before breakfast. Never crush enteric-coated units; note CYP2C19 interaction with clopidogrel."
+  },
+  {
+    "id": "ranitidine",
+    "brandExample": "Aciloc 150 / Zintac",
+    "saltName": "Ranitidine Hydrochloride",
+    "category": "H2 Receptor Antagonist",
+    "availableStrengths": [150, 300],
+    "manufacturingMethod": "Dry Granulation",
+    "excipients": [
+      {
+        "role": "Binder",
+        "name": "MCC PH-102",
+        "standardPercent": 8.0,
+        "minPercent": 4.0,
+        "maxPercent": 12.0,
+        "colorHex": "#0E7490",
+        "description": "Supports dry granulation because Ranitidine is sensitive to heat and moisture."
+      },
+      {
+        "role": "Diluent",
+        "name": "Calcium Carbonate / Lactose",
+        "standardPercent": 16.0,
+        "minPercent": 8.0,
+        "maxPercent": 28.0,
+        "colorHex": "#D97706",
+        "description": "Provides compressibility and uniform bulk for 150–300 mg tablets."
+      },
+      {
+        "role": "Disintegrant",
+        "name": "Croscarmellose Sodium",
+        "standardPercent": 3.5,
+        "minPercent": 2.0,
+        "maxPercent": 6.0,
+        "colorHex": "#0D9488",
+        "description": "Facilitates fast relief of acid dyspepsia."
+      },
+      {
+        "role": "Lubricant",
+        "name": "Magnesium Stearate",
+        "standardPercent": 1.0,
+        "minPercent": 0.5,
+        "maxPercent": 2.0,
+        "colorHex": "#475569",
+        "description": "Reduces punch friction for high-humidity resistant film-coated cores."
+      }
+    ],
+    "minEffectiveDoseMg": 150,
+    "maxSafeSingleDoseMg": 300,
+    "toxicLimitMg": 900,
+    "disintegrationTargetMin": 11.0,
+    "hardnessTargetKgCm2": 6.1,
+    "therapeuticUses": "Academic reference H2-blocker historically used for peptic ulcer disease, heartburn, and GERD.",
+    "precautions": "Educational reference monograph: store protected from heat/moisture to limit NDMA impurity formation. Note regulatory restrictions in several markets."
+  }
+]

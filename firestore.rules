@@ -1,0 +1,143 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCourseYear(course, year) {
+      return (course == 'D.Pharma' && year in ['1st Year', '2nd Year']) ||
+             (course == 'M.Pharma' && year in ['1st Year', '2nd Year']) ||
+             (course == 'B.Pharma' && year in ['1st Year', '2nd Year', '3rd Year', '4th Year']);
+    }
+
+    function isValidStudentProfile(data, expectedUid) {
+      return data.userId is string &&
+             data.userId == expectedUid &&
+             data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80 &&
+             data.email is string && data.email.size() <= 120 &&
+             data.collegeName is string && data.collegeName.size() >= 2 && data.collegeName.size() <= 120 &&
+             (!('rollNumber' in data) || (data.rollNumber is string && data.rollNumber.size() <= 40)) &&
+             data.course in ['D.Pharma', 'B.Pharma', 'M.Pharma'] &&
+             data.year in ['1st Year', '2nd Year', '3rd Year', '4th Year'] &&
+             isValidCourseYear(data.course, data.year) &&
+             data.completedPracticals is list &&
+             data.completedPracticals.size() <= 50 &&
+             (data.completedPracticals.size() == 0 || data.completedPracticals[0] is string) &&
+             data.sandboxUnlocked is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidFormulation(data, expectedUid) {
+      return data.userId is string &&
+             data.userId == expectedUid &&
+             data.medicineId is string && data.medicineId.size() >= 1 && data.medicineId.size() <= 64 &&
+             data.saltName is string && data.saltName.size() >= 1 && data.saltName.size() <= 100 &&
+             data.brandExample is string && data.brandExample.size() >= 1 && data.brandExample.size() <= 100 &&
+             data.strengthMg is number && data.strengthMg > 0 && data.strengthMg <= 5000 &&
+             data.manufacturingMethod in ['Wet Granulation', 'Dry Granulation', 'Direct Compression'] &&
+             data.mode in ['GUIDED', 'SANDBOX'] &&
+             data.status in ['SAFE', 'SUB_THERAPEUTIC', 'OVERDOSE'] &&
+             data.totalWeightMg is number && data.totalWeightMg > 0 && data.totalWeightMg <= 10000 &&
+             data.apiMg is number && data.apiMg >= 0 && data.apiMg <= 5000 &&
+             data.binderMg is number && data.binderMg >= 0 && data.binderMg <= 5000 &&
+             data.diluentMg is number && data.diluentMg >= 0 && data.diluentMg <= 5000 &&
+             data.disintegrantMg is number && data.disintegrantMg >= 0 && data.disintegrantMg <= 5000 &&
+             data.lubricantMg is number && data.lubricantMg >= 0 && data.lubricantMg <= 5000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- Student Profiles (PII strictly owner-isolated) ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'studentName', 'email', 'collegeName',
+                         'course', 'year', 'completedPracticals',
+                         'sandboxUnlocked', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'studentName', 'email', 'collegeName', 'rollNumber',
+                         'course', 'year', 'completedPracticals',
+                         'sandboxUnlocked', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidStudentProfile(incoming(), userId);
+
+      allow update: if isValidStudentProfile(incoming(), userId) &&
+                       isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'studentName', 'collegeName', 'rollNumber',
+                         'course', 'year', 'completedPracticals',
+                         'sandboxUnlocked', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // --- Saved Formulations Subcollection ---
+      match /formulations/{formulationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(formulationId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(formulationId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'medicineId', 'saltName', 'brandExample',
+                           'strengthMg', 'manufacturingMethod', 'mode', 'status',
+                           'totalWeightMg', 'apiMg', 'binderMg', 'diluentMg',
+                           'disintegrantMg', 'lubricantMg', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'medicineId', 'saltName', 'brandExample',
+                           'strengthMg', 'manufacturingMethod', 'mode', 'status',
+                           'totalWeightMg', 'apiMg', 'binderMg', 'diluentMg',
+                           'disintegrantMg', 'lubricantMg', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidFormulation(incoming(), userId);
+
+        allow update: if isValidFormulation(incoming(), userId) &&
+                         isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(formulationId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'status', 'totalWeightMg', 'apiMg', 'binderMg',
+                           'diluentMg', 'disintegrantMg', 'lubricantMg', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(formulationId);
+      }
+    }
+  }
+}

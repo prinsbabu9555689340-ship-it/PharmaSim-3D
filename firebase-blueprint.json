@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Pharmacy student onboarding profile synced between DataStore and Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated student."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Full name of the student (pre-filled from Google account, editable)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Google account email address."
+        },
+        "collegeName": {
+          "type": "string",
+          "description": "Name of the student's pharmacy college."
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Optional college roll number or registration ID."
+        },
+        "course": {
+          "type": "string",
+          "enum": ["D.Pharma", "B.Pharma", "M.Pharma"],
+          "description": "Enrolled pharmacy degree program."
+        },
+        "year": {
+          "type": "string",
+          "enum": ["1st Year", "2nd Year", "3rd Year", "4th Year"],
+          "description": "Current academic year matching the selected course."
+        },
+        "completedPracticals": {
+          "type": "array",
+          "description": "List of completed medicine IDs from Guided Practical Simulator (max 50)."
+        },
+        "sandboxUnlocked": {
+          "type": "boolean",
+          "description": "Whether Make Your Own Tablet Sandbox R&D Mode is unlocked."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "email",
+        "collegeName",
+        "course",
+        "year",
+        "completedPracticals",
+        "sandboxUnlocked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FormulationRecord": {
+      "title": "FormulationRecord",
+      "description": "Completed guided practical or sandbox tablet formulation saved by a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning student."
+        },
+        "medicineId": {
+          "type": "string",
+          "description": "Identifier from local assets/medicines_db.json."
+        },
+        "saltName": {
+          "type": "string",
+          "description": "Generic active pharmaceutical ingredient (API) name."
+        },
+        "brandExample": {
+          "type": "string",
+          "description": "Common Indian brand reference name."
+        },
+        "strengthMg": {
+          "type": "number",
+          "description": "Selected or formulated tablet API strength in mg."
+        },
+        "manufacturingMethod": {
+          "type": "string",
+          "enum": ["Wet Granulation", "Dry Granulation", "Direct Compression"],
+          "description": "Tablet manufacturing method."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["GUIDED", "SANDBOX"],
+          "description": "Simulator mode used to create the formulation."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SAFE", "SUB_THERAPEUTIC", "OVERDOSE"],
+          "description": "Safety analyzer result for the formulation."
+        },
+        "totalWeightMg": {
+          "type": "number",
+          "description": "Total tablet weight including API and excipients in mg."
+        },
+        "apiMg": {
+          "type": "number",
+          "description": "API weight in mg."
+        },
+        "binderMg": {
+          "type": "number",
+          "description": "Binder excipient weight in mg."
+        },
+        "diluentMg": {
+          "type": "number",
+          "description": "Diluent excipient weight in mg."
+        },
+        "disintegrantMg": {
+          "type": "number",
+          "description": "Disintegrant excipient weight in mg."
+        },
+        "lubricantMg": {
+          "type": "number",
+          "description": "Lubricant excipient weight in mg."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "medicineId",
+        "saltName",
+        "brandExample",
+        "strengthMg",
+        "manufacturingMethod",
+        "mode",
+        "status",
+        "totalWeightMg",
+        "apiMg",
+        "binderMg",
+        "diluentMg",
+        "disintegrantMg",
+        "lubricantMg",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Per-student profile document isolated to the authenticated UID."
+    },
+    "/users/{userId}/formulations/{formulationId}": {
+      "schema": { "$ref": "#/entities/FormulationRecord" },
+      "description": "Student formulation log subcollection for lab history and PDF approval exports."
+    }
+  }
+}
